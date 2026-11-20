@@ -84,10 +84,10 @@ namespace Sinuyshina41_3
                     {
                         // 50% шанс, что символ наедет на предыдущий (отрицательный отступ)
                         // rnd.Next(-15, 0) дает отступ от -15 до -1 пикселей
-                        double marginLeft = rnd.Next(-15, 0);
+                        double marginLeft = rnd.Next(-5, 0);
 
                         // Также случайно сдвигаем символ вверх или вниз (-10 до +15 пикселей)
-                        double marginTop = rnd.Next(-10, 15);
+                        double marginTop = rnd.Next(-5, 10);
 
                         words[i].Margin = new Thickness(marginLeft, marginTop, 0, 0);
                     }
