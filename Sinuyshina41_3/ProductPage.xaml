@@ -64,9 +64,14 @@
 
 
         </StackPanel>
-
+        <Button Name="OrderBtn" Content="Просмотр заказа" Click="OrderBtn_Click"  Visibility="Collapsed" Margin="15"></Button>
 
         <ListView Name="ProductListView" Grid.Row="2" >
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Добавить к заказу" Click="MenuItem_Click"></MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -90,6 +95,7 @@
                                     <Binding.TargetNullValue>
                                         <ImageSource>
                                             /Resources/picture.png
+
 
                                         </ImageSource>
                                     </Binding.TargetNullValue>

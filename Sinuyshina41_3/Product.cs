@@ -20,7 +20,7 @@ namespace Sinuyshina41_3
         {
             this.OrderProduct = new HashSet<OrderProduct>();
         }
-    
+
         public string ProductArticleNumber { get; set; }
         public string ProductName { get; set; }
         public string ProductUnit { get; set; }
@@ -33,18 +33,20 @@ namespace Sinuyshina41_3
         public int ProductQuantityInStock { get; set; }
         public string ProductDescription { get; set; }
         public string ProductPhoto { get; set; }
-    
+
         public virtual Categori Categori { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public int Count { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
         public virtual Supplier Supplier { get; set; }
-    
+
         public string PhotoPathFull
         {
             get
-            { 
-                if(this.ProductPhoto!=null)
+            {
+                if (this.ProductPhoto != null)
                 {
                     return "Photo/" + ProductPhoto;
                 }
@@ -53,6 +55,7 @@ namespace Sinuyshina41_3
                     return null;
                 }
             }
+
         }
     }
 }

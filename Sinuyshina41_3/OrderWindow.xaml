@@ -1,0 +1,100 @@
+﻿<Window x:Class="Sinuyshina41_3.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Sinuyshina41_3"
+        mc:Ignorable="d"
+        Title="OrderWindow" Height="600" Width="900" FontFamily="Comic Sans MS">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"></ColumnDefinition>
+            <ColumnDefinition Width="2*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Дата формирования заказа" Grid.Row="0" Grid.Column="0" Margin="2"></TextBlock>
+        <DatePicker Name="OrderDP" Grid.Column="1" Grid.Row="0" FontSize="20" FontFamily="Comic Sans MS" Margin="0"></DatePicker>
+        <TextBlock Text="Дата доставки заказа" Grid.Row="1" Grid.Column="0" Margin="2"></TextBlock>
+        <DatePicker Name="DeliveryDP" Grid.Column="1" Grid.Row="1" FontSize="20" FontFamily="Comic Sans MS" Margin="0"></DatePicker>
+        <TextBlock Text="ФИО клиента" Grid.Row="2" Grid.Column="0" Margin="2"></TextBlock>
+        <TextBlock Name="ClientTB" Grid.Row="2" Grid.Column="1" Margin="2"></TextBlock>
+        <TextBlock Text="Номер заказа" Grid.Row="3" Grid.Column="0" Margin="2"></TextBlock>
+        <TextBlock Name="TBOrderID" Grid.Row="3" Grid.Column="1" FontWeight="Bold"></TextBlock>
+        <TextBlock Text="Пункт выдачи" Grid.Row="5" Grid.Column="0" Margin="2"></TextBlock>
+        <ComboBox Name="PickupCombo" Grid.Row="5" Grid.Column="1" SelectionChanged="PickupCB_SelectionChanged">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                        <Run Text="{Binding PochtIndex}"></Run>
+                        <Run Text=", г. "></Run>
+                        <Run Text="{Binding City}"></Run>
+                        <Run Text=", ул. "></Run>
+                        <Run Text="{Binding street}"></Run>
+                        <Run Text=", д. "></Run>
+                        <Run Text="{Binding house}"></Run>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+            <TextBlock Name="totalSumTB" FontSize="20"></TextBlock>
+            <TextBlock Name="totalDiscountTB" FontSize="20" Margin="2"></TextBlock>
+        </StackPanel>
+        <Button Grid.Row="6" Grid.Column="1" Content="Сохранить" Name="SaveBtn" Click="SaveBtn_Click"></Button>
+        <ListView Name="ShoeListView" Grid.Row="4" Grid.ColumnSpan="2"  HorizontalContentAlignment="Stretch" >
+            <!--ItemsSource="{Binding Shoes}"-->
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Height="150">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                            <ColumnDefinition Width="200"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Image Width="200" Grid.Column="0" Grid.RowSpan="4" Stretch="Uniform" HorizontalAlignment="Center">
+                            <Image.Source>
+
+                                <Binding Path="Product.PhotoPathFull">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>
+                                            /Resources/picture.png
+
+                                        </ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                        <WrapPanel Grid.Column="1" VerticalAlignment="Stretch" Orientation="Vertical">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5">
+                                <TextBlock Text="{Binding Product.ProductName}" HorizontalAlignment="Left" FontSize="16"></TextBlock>
+                                <TextBlock Text="{Binding Product.ProductDescription}" HorizontalAlignment="Left" FontSize="16"></TextBlock>
+                                <TextBlock Text="{Binding Product.Manufacturer.NameManufacterer}" HorizontalAlignment="Left" FontSize="16"></TextBlock>
+                                <TextBlock Text="{Binding Product.ProductCost, StringFormat={}{0:0} рублей}" HorizontalAlignment="Left" FontSize="16"></TextBlock>
+                            </StackPanel>
+                        </WrapPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,15,0">
+                                <Button Name="BtnMinus" Content="-" Click="BtnMinus_Click"  Width="40" Height="40"></Button>
+                                <TextBlock Text="{Binding quantity}" FontSize="25" FontWeight="Bold"></TextBlock><!--kjhg-->
+                                <Button Name="BtnPlus" Content="+" Click="BtnPlus_Click" Width="40" Height="40"></Button>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Vertical">
+                                <TextBlock Text="Скидка" HorizontalAlignment="Center" FontSize="20"></TextBlock>
+                                <TextBlock Text="{Binding Product.ProductDiscountAmount, StringFormat={} {0} % }" HorizontalAlignment="Center"  FontSize="25"></TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </Grid>
+</Window>

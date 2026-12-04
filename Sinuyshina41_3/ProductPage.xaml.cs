@@ -22,9 +22,13 @@ namespace Sinuyshina41_3
     public partial class ProductPage : Page
     {
         private User _currentUser;//
+        public List<OrderProduct> selectedOrderProducts = new List<OrderProduct>();
+        public List<Product> selectedProducts = new List<Product>();
+        private int? UserId = null;
         public ProductPage(User user)
         {
             InitializeComponent();
+
             _currentUser = user;
             if(_currentUser!=null)
             {
@@ -41,8 +45,8 @@ namespace Sinuyshina41_3
             }
             else
             {
-                X.Visibility = Visibility.Collapsed;
-                FIOTB.Text = "вы зашли как гость";
+                //X.Visibility = Visibility.Collapsed;
+                FIOTB.Text = "Гость";
                 //Y.Visibility = Visibility.Collapsed;
                 RoleTB.Text = "Гость";
             }
@@ -126,6 +130,79 @@ namespace Sinuyshina41_3
             UpdateProduct();
         }
 
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductListView.SelectedIndex >= 0)
+            {
+                var prod = ProductListView.SelectedItem as Product;
+                selectedProducts.Add(prod);
+                int maxId = 0;
+                var allOrders = Sinuyshina41Entities.GetContext().Order.ToList();
+                if (allOrders.Count > 0)
+                {
+                    maxId = allOrders.Max(o => o.OrderId);
+                }
+                int newOrderID = maxId + 1;
+                var newOrderProd = new OrderProduct();
+                newOrderProd.OrderID = newOrderID;
+                newOrderProd.ProductArticleNumber = prod.ProductArticleNumber;
+                newOrderProd.quantity = 1;
+                newOrderProd.Product = prod;
+                var selOp = selectedOrderProducts.Where(p => p.ProductArticleNumber == prod.ProductArticleNumber).ToList();
+                if (selOp.Count() == 0)
+                {
+                    selectedOrderProducts.Add(newOrderProd);
+                }
+                else
+                {
+                    foreach (OrderProduct p in selectedOrderProducts)
+                    {
+                        if (p.ProductArticleNumber == prod.ProductArticleNumber)
+                            p.quantity++;
+                    }
+                }
+                OrderBtn.Visibility = Visibility.Visible;
+                ProductListView.SelectedIndex = -1;
+            }
+        }
+
+        private void OrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            
+            if (selectedOrderProducts == null || selectedOrderProducts.Count == 0)
+            {
+                OrderBtn.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            selectedProducts = selectedProducts.Distinct().ToList();
+            string clientFIO = FIOTB.Text;
+
+            OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO, UserId);
+
+            
+            bool? result = orderWindow.ShowDialog();
+
+            
+            if (result == true)
+            {
+                
+                selectedOrderProducts.Clear();
+                selectedProducts.Clear();
+
+                
+                OrderBtn.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+               
+                if (selectedOrderProducts.Count == 0)
+                {
+                    OrderBtn.Visibility = Visibility.Collapsed;
+                }
+            }
+       
+        }
     }
 
 }

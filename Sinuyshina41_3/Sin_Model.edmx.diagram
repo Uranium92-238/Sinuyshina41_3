@@ -10,7 +10,7 @@
         <EntityTypeShape EntityType="Sinuyshina41Model.Order" Width="1.5" PointX="3" PointY="10.375" IsExpanded="true" />
         <EntityTypeShape EntityType="Sinuyshina41Model.OrderProduct" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="Sinuyshina41Model.PickupPoint" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="Sinuyshina41Model.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Sinuyshina41Model.Product" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
         <EntityTypeShape EntityType="Sinuyshina41Model.Role" Width="1.5" PointX="1.5" PointY="15.625" IsExpanded="true" />
         <EntityTypeShape EntityType="Sinuyshina41Model.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="Sinuyshina41Model.User" Width="1.5" PointX="0.75" PointY="12" IsExpanded="true" />

@@ -21,18 +21,13 @@ namespace Sinuyshina41_3
             : base("name=Sinuyshina41Entities")
         {
         }
-
         private static Sinuyshina41Entities _context;
         public static Sinuyshina41Entities GetContext()
         {
-            if(_context ==null)
-            {
+            if (_context == null)
                 _context = new Sinuyshina41Entities();
-
-            }
             return _context;
         }
-
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();
