@@ -21,9 +21,9 @@
             <ColumnDefinition Width="2*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <TextBlock Text="Дата формирования заказа" Grid.Row="0" Grid.Column="0" Margin="2"></TextBlock>
-        <DatePicker Name="OrderDP" Grid.Column="1" Grid.Row="0" FontSize="20" FontFamily="Comic Sans MS" Margin="0"></DatePicker>
+        <DatePicker Name="OrderDP" Grid.Column="1" Grid.Row="0" FontSize="20" FontFamily="Comic Sans MS" Margin="0" IsEnabled="False"></DatePicker>
         <TextBlock Text="Дата доставки заказа" Grid.Row="1" Grid.Column="0" Margin="2"></TextBlock>
-        <DatePicker Name="DeliveryDP" Grid.Column="1" Grid.Row="1" FontSize="20" FontFamily="Comic Sans MS" Margin="0"></DatePicker>
+        <DatePicker Name="DeliveryDP" Grid.Column="1" Grid.Row="1" FontSize="20" FontFamily="Comic Sans MS" Margin="0" IsEnabled="False"></DatePicker>
         <TextBlock Text="ФИО клиента" Grid.Row="2" Grid.Column="0" Margin="2"></TextBlock>
         <TextBlock Name="ClientTB" Grid.Row="2" Grid.Column="1" Margin="2"></TextBlock>
         <TextBlock Text="Номер заказа" Grid.Row="3" Grid.Column="0" Margin="2"></TextBlock>
