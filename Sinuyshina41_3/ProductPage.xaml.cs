@@ -168,7 +168,8 @@ namespace Sinuyshina41_3
 
         private void OrderBtn_Click(object sender, RoutedEventArgs e)
         {
-            
+
+            // Проверка на пустую корзину
             if (selectedOrderProducts == null || selectedOrderProducts.Count == 0)
             {
                 OrderBtn.Visibility = Visibility.Collapsed;
@@ -178,30 +179,66 @@ namespace Sinuyshina41_3
             selectedProducts = selectedProducts.Distinct().ToList();
             string clientFIO = FIOTB.Text;
 
-            OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO, UserId);
+            // Берем ID пользователя. Если это гость (null), то передастся null
+            int? userId = _currentUser?.UserID;
 
-            
+            // Создаем окно и ПЕРЕДАЕМ ПРАВИЛЬНЫЙ userId
+            OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO, userId);
+
+            // Открываем окно
             bool? result = orderWindow.ShowDialog();
 
-            
+            // Если заказ успешно сохранен
             if (result == true)
             {
-                
                 selectedOrderProducts.Clear();
                 selectedProducts.Clear();
-
-                
                 OrderBtn.Visibility = Visibility.Collapsed;
             }
             else
             {
-               
+                // Если корзина пуста после закрытия, скрываем кнопку
                 if (selectedOrderProducts.Count == 0)
                 {
                     OrderBtn.Visibility = Visibility.Collapsed;
                 }
             }
-       
+
+            //if (selectedOrderProducts == null || selectedOrderProducts.Count == 0)
+            //{
+            //    OrderBtn.Visibility = Visibility.Collapsed;
+            //    return;
+            //}
+
+            //selectedProducts = selectedProducts.Distinct().ToList();
+            //string clientFIO = FIOTB.Text;
+            //int userId = _currentUser != null ? _currentUser.UserID : 0;
+            //OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO, UserId);
+
+
+
+
+            //bool? result = orderWindow.ShowDialog();
+
+
+            //if (result == true)
+            //{
+
+            //    selectedOrderProducts.Clear();
+            //    selectedProducts.Clear();
+
+
+            //    OrderBtn.Visibility = Visibility.Collapsed;
+            //}
+            //else
+            //{
+
+            //    if (selectedOrderProducts.Count == 0)
+            //    {
+            //        OrderBtn.Visibility = Visibility.Collapsed;
+            //    }
+            //}
+
         }
     }
 

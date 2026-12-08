@@ -155,10 +155,19 @@ namespace Sinuyshina41_3
                 else
                 {
                     MessageBox.Show("Пожалуйста, выберите пункт выдачи", "Внимание");
+                    
                     return; 
                 }
-                
-                currentOrder.OrderStatus = "Новый";
+                if(_userId > 0)
+                {
+                    currentOrder.UserId = _userId;
+                }
+                else
+                {
+                    currentOrder.UserId = null;
+                }
+
+                    currentOrder.OrderStatus = "Новый";
                 currentOrder.OrderCodePoluch = maxCode + 1;
                 currentOrder.UserId = _userId;
 
